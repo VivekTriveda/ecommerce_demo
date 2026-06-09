@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronics</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+.nav-link{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-size:16px;
+    font-weight:500;
+}
+.navbar{
+    background:#4f46e5;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.cart-btn{
+    background:white;
+    color:#4f46e5;
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+h1{
+    text-align:center;
+    margin:30px 0;
+    color:#333;
+}
+
+.products{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-body{
+    padding:15px;
+}
+
+.card-body h3{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#28a745;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#4f46e5;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#3730a3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">MyShop</div>
+
+      <a href="#" class="nav-link" onclick="logout()">
+        🚪 Logout
+    </a>
+</div>
+
+<h1>Electronic Devices</h1>
+
+<div class="products" id="products"></div>
+
+
+<script>
+
+const products = [
+
+{   id:1,
+    name:"Laptop",   
+    image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"
+},
+
+{
+    id:2,       
+    name:"Smart Phone",
+    image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"
+},
+
+{
+    id:3,
+    name:"Headphones",
+    image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
+},
+
+{
+    id:4,
+    name:"Smart Watch",
+    image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
+}
+
+];
+
+const productDiv =
+document.getElementById("products");
+
+products.forEach(product=>{
+
+    productDiv.innerHTML += `
+
+    <div class="card">
+
+        <img src="${product.image}">
+
+        <div class="card-body">
+
+            <h3>${product.name}</h3>
+
+            <a href="product-detail.html?id=${product.id}">
+            <button>View Details</button></a>
+
+        </div>
+
+    </div>
+    `;
+});
+function logout(){
+
+    localStorage.removeItem("token");
+
+    alert("Logged Out Successfully");
+
+    window.location.href =
+    "login.html";
+}
+function goBack(){
+    window.history.back();
+}
+</script>
+<button class="back-btn" onclick="goBack()">
+    ← Back
+</button>
+
+
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Checkout</title>
+
+<style>
+
+body{
+font-family:'Segoe UI';
+background:#f4f6f9;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.cart-item{
+background:white;
+display:flex;
+gap:20px;
+padding:20px;
+margin-bottom:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.cart-item img{
+width:140px;
+height:140px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.details{
+flex:1;
+}
+
+.price{
+color:green;
+font-size:20px;
+font-weight:bold;
+}
+
+.remove-btn{
+background:red;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.total{
+text-align:right;
+font-size:30px;
+font-weight:bold;
+margin-top:20px;
+}
+.payment-section{
+background:white;
+padding:25px;
+margin-top:30px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.payment-section h2{
+margin-bottom:20px;
+color:#4f46e5;
+}
+
+.pay-btn{
+width:100%;
+padding:15px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+}
+.navbar{
+background:#4f46e5;
+padding:15px 30px;
+color:white;
+display:flex;
+justify-content:space-between;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.pay-btn:hover{
+background:#218838;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">MyShop</div>
+</div>
+<div class="container">
+
+<h1>🛒 Checkout</h1>
+
+<div id="cartItems">
+</div>
+
+<div class="total">
+Total: ₹<span id="total">0</span>
+</div>
+<div class="payment-section">
+
+<h2>💳 Payment Method</h2>
+
+<label>
+<input type="radio"
+name="payment"
+value="Cash on Delivery"
+checked>
+
+Cash on Delivery
+</label>
+
+<br><br>
+
+<label>
+<input type="radio"
+name="payment"
+value="UPI">
+
+UPI Payment
+</label>
+
+<br><br>
+
+<label>
+<input type="radio"
+name="payment"
+value="Credit Card">
+
+Credit / Debit Card
+</label>
+
+<br><br>
+
+<button class="pay-btn"
+onclick="placeOrder()">
+
+ Pay to Place Order
+
+</button>
+
+</div>
+</div>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart"))
+|| [];
+
+let html = "";
+let total = 0;
+
+cart.forEach((item,index)=>{
+
+total += item.price * item.quantity;
+
+html += `
+
+<div class="cart-item">
+
+<img src="${item.image}">
+
+<div class="details">
+
+<h2>${item.name}</h2>
+
+${item.author ? `
+<p><b>Author:</b> ${item.author}</p>
+` : ""}
+
+${item.publisher ? `
+<p><b>Publisher:</b> ${item.publisher}</p>
+` : ""}
+
+${item.size ? `
+<p>
+<b>Size:</b> ${item.size}
+</p>
+` : ""}
+<p class="price">
+₹${item.price}
+</p>
+
+<p>
+Quantity:
+${item.quantity}
+</p>
+
+<p>
+Subtotal:
+₹${item.price * item.quantity}
+</p>
+
+<button
+class="remove-btn"
+onclick="removeItem(${index})">
+
+Remove
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("cartItems")
+.innerHTML = html;
+
+document.getElementById("total")
+.innerText = total;
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+location.reload();
+
+}
+function placeOrder(){
+
+const paymentMethod =
+document.querySelector(
+'input[name="payment"]:checked'
+).value;
+
+if(cart.length === 0){
+
+alert("Your cart is empty");
+
+return;
+
+}
+
+alert(
+"Order Placed Successfully!\n\nPayment Method: "
++ paymentMethod
+);
+
+localStorage.removeItem("cart");
+
+window.location.href =
+"categories.html";
+
+}
+
+</script>
+
+</body>
+</html>
